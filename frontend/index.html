@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ShopWorx Support — Ava</title>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">🛍️ ShopWorx <span class="pill">Support</span></div>
+      <div class="topbar-actions">
+        <select id="customerPicker"><option value="">Pick a demo customer…</option></select>
+        <a href="/admin" target="_blank" class="ghost-btn">Admin Dashboard ↗</a>
+      </div>
+    </header>
+
+    <main class="chat-shell">
+      <div class="chat-card">
+        <div class="chat-header">
+          <div class="agent-avatar">A</div>
+          <div>
+            <div class="agent-name">Ava</div>
+            <div class="agent-sub">AI Refund Support Agent</div>
+          </div>
+          <button id="resetBtn" class="ghost-btn small">New chat</button>
+        </div>
+
+        <div id="messages" class="messages"></div>
+
+        <form id="chatForm" class="composer">
+          <button type="button" id="micBtn" class="mic-btn" title="Speak your message">🎤</button>
+          <input id="chatInput" type="text" placeholder="Type your message… e.g. 'I'd like a refund for order ORD1005'" autocomplete="off" />
+          <button type="submit" class="send-btn">Send</button>
+        </form>
+        <div id="micStatus" class="mic-status"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

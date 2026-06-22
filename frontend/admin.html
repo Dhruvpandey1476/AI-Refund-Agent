@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Dashboard — Agent Reasoning Logs</title>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="admin-body">
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">🛠️ Admin <span class="pill pill-dark">Reasoning Logs</span></div>
+      <div class="topbar-actions">
+        <select id="sessionPicker"></select>
+        <button id="refreshBtn" class="ghost-btn small">Refresh</button>
+        <label class="autorefresh"><input type="checkbox" id="autoRefresh" checked /> Auto</label>
+        <a href="/" class="ghost-btn">Back to Chat ↗</a>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="admin-grid">
+        <section class="trace-panel">
+          <h2>Live Agent Trace</h2>
+          <div id="trace" class="trace"></div>
+        </section>
+        <aside class="legend-panel">
+          <h2>Legend</h2>
+          <div class="legend-item"><span class="dot dot-user"></span> User message</div>
+          <div class="legend-item"><span class="dot dot-thought"></span> Agent reasoning</div>
+          <div class="legend-item"><span class="dot dot-call"></span> Tool call</div>
+          <div class="legend-item"><span class="dot dot-result"></span> Tool result</div>
+          <div class="legend-item"><span class="dot dot-error"></span> Error / retry</div>
+          <div class="legend-item"><span class="dot dot-response"></span> Agent reply</div>
+          <h2 style="margin-top:24px;">About this view</h2>
+          <p class="muted">
+            Each customer chat session gets a session id. This panel polls
+            <code>/api/admin/logs/&lt;session_id&gt;</code> and renders every step of the
+            agent loop: incoming message → model reasoning → tool calls →
+            deterministic policy verdicts → final reply. Tool failures are shown in red
+            and reflect the backend's automatic retry/escalation path.
+          </p>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+{
+  "customers": [
+    {
+      "customer_id": "CUST001",
+      "name": "Aarav Mehta",
+      "email": "aarav.mehta@example.com",
+      "join_date": "2023-02-11",
+      "risk_flag": "low",
+      "total_past_refunds": 0,
+      "orders": [
+        {
+          "order_id": "ORD1001",
+          "item": "Wireless Earbuds Pro",
+          "category": "electronics",
+          "amount": 89.99,
+          "order_date": "2026-06-01",
+          "delivery_date": "2026-06-04",
+          "status": "delivered",
+          "final_sale": false,
+          "damaged_or_defective": false,
+          "already_refunded": false
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST002",
+      "name": "Priya Sharma",
+      "email": "priya.sharma@example.com",
+      "join_date": "2022-08-19",
+      "risk_flag": "low",
+      "total_past_refunds": 1,
+      "orders": [
+        {
+          "order_id": "ORD1002",
+          "item": "Ceramic Dinner Set",
+          "category": "home",
+          "amount": 64.50,
+          "order_date": "2026-05-20",
+          "delivery_date": "2026-05-24",
+          "status": "delivered",
+          "final_sale": false,
+          "damaged_or_defective": true,
+          "already_refunded": false
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST003",
+      "name": "Rohan Gupta",
+      "email": "rohan.gupta@example.com",
+      "join_date": "2021-11-02",
+      "risk_flag": "low",
+      "total_past_refunds": 0,
+      "orders": [
+        {
+          "order_id": "ORD1003",
+          "item": "Bluetooth Speaker",
+          "category": "electronics",
+          "amount": 45.00,
+          "order_date": "2026-04-01",
+          "delivery_date": "2026-04-05",
+          "status": "delivered",
+          "final_sale": false,
+          "damaged_or_defective": false,
+          "already_refunded": false
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST004",
+      "name": "Sneha Iyer",
+      "email": "sneha.iyer@example.com",
+      "join_date": "2023-06-15",
+      "risk_flag": "medium",
+      "total_past_refunds": 2,
+      "orders": [
+        {
+          "order_id": "ORD1004",
+          "item": "Designer Handbag",
+          "category": "fashion",
+          "amount": 220.00,
+          "order_date": "2026-06-10",
+          "delivery_date": "2026-06-13",
+          "status": "delivered",
+          "final_sale": false,
+          "damaged_or_defective": false,
+          "already_refunded": false
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST005",
+      "name": "Vikram Singh",
+      "email": "vikram.singh@example.com",
+      "join_date": "2020-01-09",
+      "risk_flag": "high",
+      "total_past_refunds": 5,
+      "orders": [
+        {
+          "order_id": "ORD1005",
+          "item": "Gaming Laptop",
+          "category": "electronics",
+          "amount": 1450.00,
+          "order_date": "2026-06-05",
+          "delivery_date": "2026-06-09",
+          "status": "delivered",
+          "final_sale": false,
+          "damaged_or_defective": false,
+          "already_refunded": false
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST006",
+      "name": "Ananya Reddy",
+      "email": "ananya.reddy@example.com",
+      "join_date": "2022-03-23",
+      "risk_flag": "low",
+      "total_past_refunds": 0,
+      "orders": [
+        {
+          "order_id": "ORD1006",
+          "item": "Clearance Yoga Mat",
+          "category": "fitness",
+          "amount": 15.00,
+          "order_date": "2026-06-02",
+          "delivery_date": "2026-06-06",
+          "status": "delivered",
+          "final_sale": true,
+          "damaged_or_defective": false,
+          "already_refunded": false
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST007",
+      "name": "Karan Malhotra",
+      "email": "karan.malhotra@example.com",
+      "join_date": "2023-09-30",
+      "risk_flag": "low",
+      "total_past_refunds": 0,
+      "orders": [
+        {
+          "order_id": "ORD1007",
+          "item": "Noise Cancelling Headphones",
+          "category": "electronics",
+          "amount": 130.00,
+          "order_date": "2026-04-10",
+          "delivery_date": "2026-04-14",
+          "status": "delivered",
+          "final_sale": false,
+          "damaged_or_defective": false,
+          "already_refunded": false
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST008",
+      "name": "Ishita Nair",
+      "email": "ishita.nair@example.com",
+      "join_date": "2021-07-07",
+      "risk_flag": "low",
+      "total_past_refunds": 1,
+      "orders": [
+        {
+          "order_id": "ORD1008",
+          "item": "Running Shoes",
+          "category": "fashion",
+          "amount": 75.00,
+          "order_date": "2026-06-12",
+          "delivery_date": "2026-06-15",
+          "status": "delivered",
+          "final_sale": false,
+          "damaged_or_defective": false,
+          "already_refunded": true
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST009",
+      "name": "Arjun Kapoor",
+      "email": "arjun.kapoor@example.com",
+      "join_date": "2022-12-01",
+      "risk_flag": "medium",
+      "total_past_refunds": 3,
+      "orders": [
+        {
+          "order_id": "ORD1009",
+          "item": "4K Monitor",
+          "category": "electronics",
+          "amount": 310.00,
+          "order_date": "2026-06-08",
+          "delivery_date": "2026-06-11",
+          "status": "delivered",
+          "final_sale": false,
+          "damaged_or_defective": false,
+          "already_refunded": false
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST010",
+      "name": "Meera Joshi",
+      "email": "meera.joshi@example.com",
+      "join_date": "2023-04-18",
+      "risk_flag": "low",
+      "total_past_refunds": 0,
+      "orders": [
+        {
+          "order_id": "ORD1010",
+          "item": "Digital Gift Card",
+          "category": "gift_card",
+          "amount": 50.00,
+          "order_date": "2026-06-01",
+          "delivery_date": "2026-06-01",
+          "status": "delivered",
+          "final_sale": true,
+          "damaged_or_defective": false,
+          "already_refunded": false
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST011",
+      "name": "Devansh Rao",
+      "email": "devansh.rao@example.com",
+      "join_date": "2020-10-25",
+      "risk_flag": "low",
+      "total_past_refunds": 0,
+      "orders": [
+        {
+          "order_id": "ORD1011",
+          "item": "Office Chair",
+          "category": "home",
+          "amount": 180.00,
+          "order_date": "2026-03-01",
+          "delivery_date": "2026-03-06",
+          "status": "delivered",
+          "final_sale": false,
+          "damaged_or_defective": false,
+          "already_refunded": false
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST012",
+      "name": "Tanya Verma",
+      "email": "tanya.verma@example.com",
+      "join_date": "2023-01-14",
+      "risk_flag": "low",
+      "total_past_refunds": 0,
+      "orders": [
+        {
+          "order_id": "ORD1012",
+          "item": "Smartwatch Series 5",
+          "category": "electronics",
+          "amount": 199.00,
+          "order_date": "2026-05-01",
+          "delivery_date": "2026-05-05",
+          "status": "delivered",
+          "final_sale": false,
+          "damaged_or_defective": false,
+          "already_refunded": false
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST013",
+      "name": "Yash Khanna",
+      "email": "yash.khanna@example.com",
+      "join_date": "2021-05-09",
+      "risk_flag": "low",
+      "total_past_refunds": 1,
+      "orders": [
+        {
+          "order_id": "ORD1013",
+          "item": "Cotton Bedsheet Set",
+          "category": "home",
+          "amount": 38.00,
+          "order_date": "2026-06-14",
+          "delivery_date": "2026-06-16",
+          "status": "in_transit",
+          "final_sale": false,
+          "damaged_or_defective": false,
+          "already_refunded": false
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST014",
+      "name": "Riya Chatterjee",
+      "email": "riya.chatterjee@example.com",
+      "join_date": "2022-02-28",
+      "risk_flag": "low",
+      "total_past_refunds": 0,
+      "orders": [
+        {
+          "order_id": "ORD1014",
+          "item": "DSLR Camera",
+          "category": "electronics",
+          "amount": 780.00,
+          "order_date": "2026-06-15",
+          "delivery_date": "2026-06-17",
+          "status": "delivered",
+          "final_sale": false,
+          "damaged_or_defective": true,
+          "already_refunded": false
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST015",
+      "name": "Nikhil Bansal",
+      "email": "nikhil.bansal@example.com",
+      "join_date": "2019-09-12",
+      "risk_flag": "low",
+      "total_past_refunds": 0,
+      "orders": [
+        {
+          "order_id": "ORD1015",
+          "item": "Leather Wallet",
+          "category": "fashion",
+          "amount": 29.99,
+          "order_date": "2026-01-10",
+          "delivery_date": "2026-01-14",
+          "status": "delivered",
+          "final_sale": false,
+          "damaged_or_defective": false,
+          "already_refunded": false
+        }
+      ]
+    }
+  ]
+}
