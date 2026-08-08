@@ -18,6 +18,32 @@
     </header>
 
     <main class="chat-shell">
+     <div class="shell-inner">
+
+      <!-- Collapsed by default so it adds no friction, but a first-time visitor can
+           see what the system is actually doing before or after trying it. -->
+      <details class="how">
+        <summary>How this works</summary>
+        <ul>
+          <li>
+            The assistant handles the conversation. It does not decide eligibility —
+            a deterministic policy function does, and the refund path re-validates
+            that verdict server-side before any money moves.
+          </li>
+          <li>
+            Every decision is auditable step by step in the
+            <a href="/admin" target="_blank">staff view</a>: each tool call, each
+            result, and the policy rule that produced the outcome.
+          </li>
+          <li>
+            Sample store: 15 accounts and a fixed reference date, so the same request
+            always produces the same decision.
+          </li>
+        </ul>
+        <a class="how-src" href="https://github.com/Dhruvpandey1476/AI-Refund-Agent"
+           target="_blank" rel="noopener">View source ↗</a>
+      </details>
+
       <div class="chat-card">
         <div class="chat-header">
           <div class="agent-avatar">A</div>
@@ -41,6 +67,8 @@
         </form>
         <div id="micStatus" class="mic-status"></div>
       </div>
+
+     </div>
     </main>
   </div>
 

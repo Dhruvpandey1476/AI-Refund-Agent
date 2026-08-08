@@ -27,6 +27,30 @@ select, input[type=text] {
 }
 
 .chat-shell { flex: 1; display: flex; justify-content: center; padding: 24px; }
+.shell-inner {
+  width: 100%; max-width: 720px; display: flex; flex-direction: column; gap: 12px;
+}
+
+.how {
+  background: #fff; border: 1px solid #e6e8ec; border-radius: 12px;
+  padding: 12px 16px; font-size: 13px; color: #4a4f57;
+}
+.how > summary {
+  cursor: pointer; font-weight: 600; color: #1a1d23; font-size: 13px;
+  list-style: none;
+}
+.how > summary::-webkit-details-marker { display: none; }
+.how > summary::before { content: "▸ "; color: #9aa0aa; }
+.how[open] > summary::before { content: "▾ "; }
+.how ul { margin: 10px 0 0; padding-left: 18px; }
+.how li { margin-bottom: 7px; line-height: 1.5; }
+.how a { color: #2563eb; }
+.how-src {
+  display: inline-block; margin-top: 4px; font-size: 12px;
+  color: #2563eb; text-decoration: none;
+}
+.how-src:hover { text-decoration: underline; }
+
 .chat-card {
   width: 100%; max-width: 720px; background: #fff; border-radius: 16px;
   box-shadow: 0 1px 3px rgba(0,0,0,.08); display: flex; flex-direction: column; height: 78vh;
