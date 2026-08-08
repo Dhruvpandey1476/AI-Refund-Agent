@@ -50,6 +50,14 @@ color-codes each step type, so a reviewer can see exactly why the agent approved
 denied, or escalated a given request — including the specific rule code from
 `refund_policy.md` that was triggered.
 
+That trace contains customer emails, order values and risk flags, so `/admin` and both
+`/api/admin/*` endpoints sit behind HTTP Basic auth (`ADMIN_USER` / `ADMIN_PASSWORD`,
+constant-time compared). It fails closed: with no `ADMIN_PASSWORD` configured the
+dashboard returns 503 rather than serving CRM records publicly, so a forgotten env var
+on a deploy can't leak data. The dashboard's polling needs no credential handling of its
+own — it fetches same-origin relative paths, so the browser replays the credentials from
+the `/admin` prompt automatically.
+
 ### Voice (bonus)
 
 Voice input uses the browser's native Web Speech API (`SpeechRecognition`) for
@@ -66,14 +74,34 @@ python -m venv venv && source venv/bin/activate   # optional but recommended
 pip install -r requirements.txt
 cp .env.example .env
 # edit .env and add your GROQ_API_KEY (https://console.groq.com/keys — free tier works)
+# also set ADMIN_PASSWORD, or /admin stays disabled (503)
 uvicorn main:app --reload --port 8000
 ```
 
 Then open:
 - Customer chat: http://localhost:8000/
-- Admin dashboard: http://localhost:8000/admin
+- Admin dashboard: http://localhost:8000/admin (log in with `ADMIN_USER` / `ADMIN_PASSWORD`)
 
 No frontend build step — it's static HTML/JS served directly by FastAPI.
+
+## Deploy
+
+One web service serves the API and both pages, so there is nothing else to provision —
+no database, no vector store, no build step.
+
+**Render:** dashboard → New → Blueprint → select this repo. `render.yaml` handles the
+rest; Render prompts for `GROQ_API_KEY` and `ADMIN_PASSWORD` (neither is stored in git).
+
+**Anywhere else:** the `Dockerfile` at the repo root works on Railway, Fly.io, Cloud Run
+and HuggingFace Spaces:
+
+```bash
+docker build -t refund-agent .
+docker run -p 8000:8000 -e GROQ_API_KEY=gsk_... -e ADMIN_PASSWORD=... refund-agent
+```
+
+Note on free tiers: instances idle out after ~15 minutes and cold-start in 30–50s. Hit
+the URL once before demoing.
 
 ## Demo data
 
@@ -105,6 +133,7 @@ autofills a starter message for any of the 15 mock customers.
 - Swap in-memory sessions/logs for Redis or Postgres so the admin dashboard survives
   a backend restart.
 - Stream the agent's response token-by-token over SSE/WebSocket instead of polling.
-- Add basic auth to `/admin`.
 - Swap Web Speech API for ElevenLabs/LiveKit for lower-latency, higher-quality voice in
   a real deployment.
+- Upgrade `/admin` from Basic auth to real sessions/SSO once there is more than one
+  reviewer, and add an audit log of who viewed which trace.

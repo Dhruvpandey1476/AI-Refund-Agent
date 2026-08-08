@@ -1,0 +1,20 @@
+.git
+.gitignore
+README.md
+render.yaml
+Dockerfile
+.dockerignore
+
+# Never ship the local virtualenv or secrets into the image.
+backend/venv/
+venv/
+.env
+**/.env
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

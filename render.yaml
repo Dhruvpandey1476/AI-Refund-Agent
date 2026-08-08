@@ -1,0 +1,36 @@
+# Render Blueprint — deploys the refund agent as a single web service.
+# The FastAPI app serves both the API and the static frontend, so one service
+# covers the customer chat (/) and the admin reasoning dashboard (/admin).
+#
+# Deploy: Render dashboard -> New -> Blueprint -> pick this repo.
+# Then set GROQ_API_KEY in the service's Environment tab (it is not synced here).
+
+services:
+  - type: web
+    name: ai-refund-agent
+    runtime: python
+    plan: free
+    # Build and run from backend/ so `uvicorn main:app` resolves the way it does
+    # locally. main.py locates ../frontend relative to its own path, so the
+    # static mount still works from here.
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+  
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/customers
+    envVars:
+      # Pinned: pydantic 2.9.2 has no prebuilt wheels for 3.13, and building
+      # pydantic-core from source fails on Render's free build image.
+      - key: PYTHON_VERSION
+        value: 3.12.6
+      # sync: false -> Render prompts for these instead of storing them in git.
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      # Gates /admin. If ADMIN_PASSWORD is left blank the dashboard returns 503
+      # instead of serving customer records publicly.
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
