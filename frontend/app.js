@@ -6,6 +6,7 @@ const micBtn = document.getElementById("micBtn");
 const micStatus = document.getElementById("micStatus");
 const resetBtn = document.getElementById("resetBtn");
 const customerPicker = document.getElementById("customerPicker");
+const suggestionsEl = document.getElementById("suggestions");
 
 function addMessage(role, text) {
   const div = document.createElement("div");
@@ -26,6 +27,7 @@ function speak(text) {
 
 async function sendMessage(text) {
   if (!text.trim()) return;
+  if (suggestionsEl) suggestionsEl.hidden = true;
   addMessage("user", text);
   input.value = "";
   const typingEl = addMessage("typing", "Ava is thinking…");
@@ -60,13 +62,56 @@ resetBtn.addEventListener("click", async () => {
   });
   messagesEl.innerHTML = "";
   addMessage("system", "Started a new conversation.");
+  greet();
+  suggestionsEl.hidden = false;
 });
 
-addMessage(
-  "agent",
-  "Hi, I'm Ava from ShopWorx support. I can help with refund requests — " +
-  "just tell me your email and the order you'd like to ask about."
-);
+function greet() {
+  addMessage(
+    "agent",
+    "Hi, I'm Ava — ShopWorx's refund support agent. Tell me your email and the " +
+    "order you're asking about, and I'll check it against our refund policy and " +
+    "give you a decision with the reason behind it."
+  );
+}
+
+// Prefilled starters using accounts from the sample store, so a first-time
+// visitor reaches a real policy decision without knowing an order id. The second
+// one is the interesting case: damaged goods over the manual-review threshold.
+const STARTERS = [
+  {
+    label: "Refund a recent order",
+    message: "Hi, my email is aarav.mehta@example.com. I'd like a refund for order ORD1001.",
+  },
+  {
+    label: "My order arrived damaged",
+    message: "Hi, my email is riya.chatterjee@example.com. My order ORD1014 arrived " +
+             "damaged and I'd like a refund.",
+  },
+];
+
+function renderStarters() {
+  const label = document.createElement("div");
+  label.className = "chip-label";
+  label.textContent = "Try one";
+  suggestionsEl.appendChild(label);
+
+  STARTERS.forEach((s) => {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "chip";
+    chip.textContent = s.label;
+    chip.addEventListener("click", () => {
+      suggestionsEl.hidden = true;
+      sendMessage(s.message);
+    });
+    suggestionsEl.appendChild(chip);
+  });
+  suggestionsEl.hidden = false;
+}
+
+greet();
+renderStarters();
 
 // ---- Voice input via Web Speech API (Chrome) — bonus voice component ----
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -109,7 +154,7 @@ if (SpeechRecognition) {
   micStatus.textContent = "Voice input needs Chrome/Edge (Web Speech API not supported here).";
 }
 
-// ---- Demo customer picker: autofills a sample message ----
+// ---- Account switcher: autofills a message for the selected account ----
 fetch("/api/customers")
   .then((r) => r.json())
   .then((customers) => {

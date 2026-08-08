@@ -51,6 +51,21 @@ select, input[type=text] {
 .msg.system { align-self: center; background: transparent; color: #999; font-size: 12px; }
 .msg.typing { align-self: flex-start; background: #f1f2f5; color: #999; font-style: italic; }
 
+.suggestions {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 0 18px 14px;
+}
+.suggestions .chip-label {
+  width: 100%; font-size: 11px; text-transform: uppercase;
+  letter-spacing: .04em; color: #9aa0aa; margin-bottom: 2px;
+}
+.chip {
+  background: #fff; border: 1px solid #d8dbe0; color: #2563eb;
+  padding: 7px 13px; border-radius: 999px; font-size: 13px; cursor: pointer;
+  font-family: inherit; transition: background .12s, border-color .12s;
+}
+.chip:hover { background: #f0f5ff; border-color: #2563eb; }
+
 .composer { display: flex; gap: 8px; padding: 14px 18px; border-top: 1px solid #eee; }
 .composer input[type=text] {
   flex: 1; background: #f6f7f9; color: #1a1d23; border: 1px solid #e3e4e8; border-radius: 999px;

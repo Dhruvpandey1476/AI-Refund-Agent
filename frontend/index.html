@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>ShopWorx Support — Ava</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>%F0%9F%9B%8D%EF%B8%8F</text></svg>" />
 <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
@@ -11,8 +12,8 @@
     <header class="topbar">
       <div class="brand">🛍️ ShopWorx <span class="pill">Support</span></div>
       <div class="topbar-actions">
-        <select id="customerPicker"><option value="">Pick a demo customer…</option></select>
-        <a href="/admin" target="_blank" class="ghost-btn">Admin Dashboard ↗</a>
+        <select id="customerPicker"><option value="">Switch account…</option></select>
+        <a href="/admin" target="_blank" class="ghost-btn">Staff view ↗</a>
       </div>
     </header>
 
@@ -28,6 +29,10 @@
         </div>
 
         <div id="messages" class="messages"></div>
+
+        <!-- One-click starters, so a first-time visitor gets a real decision without
+             needing to know a customer email or order id. Hidden after first use. -->
+        <div id="suggestions" class="suggestions" hidden></div>
 
         <form id="chatForm" class="composer">
           <button type="button" id="micBtn" class="mic-btn" title="Speak your message">🎤</button>
