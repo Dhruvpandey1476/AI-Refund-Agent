@@ -27,7 +27,33 @@ from tools import TOOL_SCHEMAS, TOOL_IMPLEMENTATIONS
 MODEL = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile")
 MAX_STEPS = 6  # guard against infinite tool-call loops
 
-client = Groq(api_key=os.environ.get("GROQ_API_KEY"))
+_client = None
+
+
+class MissingAPIKey(RuntimeError):
+    """Raised when a chat turn is attempted with no GROQ_API_KEY configured."""
+
+
+def _get_client():
+    """
+    Build the Groq client on first use instead of at import time.
+
+    Groq() raises when no api_key is present. At module scope that took the whole
+    app down at boot — including the customer page and the CRM endpoint, neither of
+    which needs the LLM — and on a platform deploy it surfaces only as a failed
+    health check. Deferring it means a missing key shows up as a clear error on the
+    one request that actually needs the model.
+    """
+    global _client
+    if _client is None:
+        api_key = os.environ.get("GROQ_API_KEY")
+        if not api_key:
+            raise MissingAPIKey(
+                "GROQ_API_KEY is not set, so the agent cannot reach the LLM. "
+                "Set it in the environment (or backend/.env) and restart."
+            )
+        _client = Groq(api_key=api_key)
+    return _client
 
 SYSTEM_PROMPT = """You are Ava, the AI customer support agent for ShopWorx, an e-commerce
 store. Your job is to handle refund requests strictly according to company policy.
@@ -89,6 +115,11 @@ def run_turn(session_id: str, user_message: str) -> str:
     session = get_or_create_session(session_id)
     session.messages.append({"role": "user", "content": user_message})
     _log(session_id, {"type": "user_message", "content": user_message})
+
+    # Resolved once, outside the loop: a missing key is a config error and should
+    # propagate with its real message, not be swallowed by the transient-failure
+    # handler below and reported as a flaky LLM.
+    client = _get_client()
 
     for step in range(MAX_STEPS):
         try:

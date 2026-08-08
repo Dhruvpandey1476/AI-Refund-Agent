@@ -92,7 +92,12 @@ class ResetRequest(BaseModel):
 def chat(req: ChatRequest):
     if not req.message.strip():
         raise HTTPException(400, "Empty message")
-    reply = agent.run_turn(req.session_id, req.message)
+    try:
+        reply = agent.run_turn(req.session_id, req.message)
+    except agent.MissingAPIKey as exc:
+        # Config error, not a model failure — say so plainly instead of returning a
+        # 500 that looks like a bug in the agent.
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, str(exc)) from exc
     return {"reply": reply}
 
 

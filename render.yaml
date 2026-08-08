@@ -19,10 +19,10 @@ services:
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/customers
     envVars:
-      # Pinned: pydantic 2.9.2 has no prebuilt wheels for 3.13, and building
-      # pydantic-core from source fails on Render's free build image.
-      - key: PYTHON_VERSION
-        value: 3.12.6
+      # No PYTHON_VERSION pin on purpose: every pinned dependency here declares
+      # support through 3.13, and pinning a patch release Render doesn't stock is
+      # itself a build failure. Add a pin only against a version Render documents.
+      #
       # sync: false -> Render prompts for these instead of storing them in git.
       - key: GROQ_API_KEY
         sync: false
